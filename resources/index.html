@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Acoustic Guitar Tuner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@300;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="neutralinoapp">
+    <div class="tuner-container">
+      <div class="logo">GUITAR TUNER</div>
+
+      <div class="gauge-wrapper">
+        <svg class="gauge-svg" viewBox="0 0 200 120">
+          <!-- Scale background -->
+          <path class="gauge-bg" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke-width="8" />
+
+          <!-- Markers -->
+          <g class="markers">
+            <!-- Center marker -->
+            <line x1="100" y1="20" x2="100" y2="12" stroke="#4ade80" stroke-width="2" />
+            <!-- Side markers -->
+            <line x1="20" y1="100" x2="12" y2="100" stroke="var(--glass-border)" stroke-width="1"
+              transform="rotate(-90 100 100)" />
+            <line x1="20" y1="100" x2="12" y2="100" stroke="var(--glass-border)" stroke-width="1"
+              transform="rotate(-45 100 100)" />
+            <line x1="20" y1="100" x2="12" y2="100" stroke="var(--glass-border)" stroke-width="1"
+              transform="rotate(0 100 100)" />
+            <line x1="20" y1="100" x2="12" y2="100" stroke="var(--glass-border)" stroke-width="1"
+              transform="rotate(45 100 100)" />
+            <line x1="20" y1="100" x2="12" y2="100" stroke="var(--glass-border)" stroke-width="1"
+              transform="rotate(90 100 100)" />
+          </g>
+
+          <!-- Needle -->
+          <line id="needle" x1="100" y1="100" x2="100" y2="25" stroke-width="3" />
+          <!-- Center point -->
+          <circle cx="100" cy="100" r="6" fill="#f8fafc" />
+        </svg>
+
+        <div class="note-display">
+          <span id="current-note">-</span>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <div class="freq-box">
+          <span class="label">Frequency</span>
+          <span id="current-freq">0.00 Hz</span>
+        </div>
+        <div class="cents-box">
+          <span class="label">Status</span>
+          <span id="tuner-status">Ready</span>
+        </div>
+      </div>
+
+      <button id="start-btn" class="glass-btn">Start Tuning</button>
+    </div>
+  </div>
+  <script src="js/neutralino.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
